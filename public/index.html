@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f1626">
+  <title>Мессенджер</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <!-- Экран входа -->
+  <div id="auth" class="auth">
+    <form id="authForm" class="auth-card">
+      <div class="logo">💬</div>
+      <h1>Мессенджер</h1>
+      <p class="sub">Звонки и переписка — с телефона и ПК</p>
+      <input id="authUser" placeholder="Имя пользователя" autocomplete="username" required>
+      <input id="authPass" type="password" placeholder="Пароль" autocomplete="current-password" required>
+      <div class="auth-actions">
+        <button type="submit" id="loginBtn" class="primary">Войти</button>
+        <button type="button" id="registerBtn" class="ghost">Регистрация</button>
+      </div>
+      <p id="authError" class="error"></p>
+    </form>
+  </div>
+
+  <!-- Основной интерфейс -->
+  <div id="app" class="app hidden">
+    <aside id="sidebar" class="sidebar">
+      <header class="side-head">
+        <div class="me">
+          <div class="avatar" id="myAvatar">?</div>
+          <div><b id="myName"></b><small id="myStatus">в сети</small></div>
+        </div>
+        <button id="logout" class="icon-btn" title="Выйти">⇥</button>
+      </header>
+      <div class="search-wrap"><input id="search" placeholder="Поиск людей"></div>
+      <div id="userList" class="user-list"></div>
+    </aside>
+
+    <main id="chatPane" class="chat-pane">
+      <header class="chat-head hidden" id="chatHead">
+        <button id="backBtn" class="icon-btn back" title="Назад">←</button>
+        <div class="avatar" id="peerAvatar">?</div>
+        <div class="peer-info"><b id="peerName"></b><small id="peerStatus"></small></div>
+        <button id="callAudio" class="icon-btn call" title="Аудиозвонок">📞</button>
+        <button id="callVideo" class="icon-btn call" title="Видеозвонок">📹</button>
+      </header>
+      <div id="messages" class="messages"></div>
+      <form id="msgForm" class="msg-form hidden">
+        <input id="msgInput" placeholder="Напишите сообщение..." autocomplete="off" maxlength="4000">
+        <button type="submit" class="send" title="Отправить">➤</button>
+      </form>
+      <div id="emptyChat" class="empty-chat">
+        <div class="big">💬</div>
+        <p>Выберите человека слева, чтобы начать переписку</p>
+      </div>
+    </main>
+  </div>
+
+  <!-- Окно звонка -->
+  <div id="callOverlay" class="call-overlay hidden">
+    <div class="call-card">
+      <div id="callTitle" class="call-title">Звонок</div>
+      <video id="remoteVideo" autoplay playsinline></video>
+      <video id="localVideo" autoplay playsinline muted></video>
+      <div id="callStatus" class="call-status"></div>
+      <div class="call-controls">
+        <button id="toggleMic" class="round">🎤</button>
+        <button id="toggleCam" class="round">📷</button>
+        <button id="endCall" class="round red">✕</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Входящий звонок -->
+  <div id="incoming" class="incoming hidden">
+    <div class="incoming-card">
+      <div class="pulse">📞</div>
+      <h3 id="incomingName">Входящий звонок</h3>
+      <p id="incomingKind"></p>
+      <div class="incoming-actions">
+        <button id="acceptCall" class="primary green">Ответить</button>
+        <button id="declineCall" class="ghost">Отказ</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="socket.io.js"></script>
+  <script src="/config.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

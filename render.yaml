@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: messenger
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: NODE_ENV=production npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATA_DIR
+        value: /opt/render/project/src/data
+    disk:
+      name: messenger-data
+      mountPath: /opt/render/project/src/data
+      sizeGB: 1
